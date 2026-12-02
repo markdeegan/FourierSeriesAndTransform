@@ -1,0 +1,174 @@
+\begin{frame}{Fourier Analysis}
+     \begin{tikzpicture} 
+     \begin{axis}[ width=12cm, height=7cm, xmin=-pi, xmax=pi, ymin=-1.5, ymax=1.5, legend pos=south east ] 
+     \addplot[red] {4/pi*sin(deg(x))}; 
+     \addlegendentry{1st harmonic} 
+     \addplot[blue] {4/pi*(sin(deg(x)) +sin(deg(3*x))/3)}; 
+     \addlegendentry{3 harmonics} 
+     \addplot[green!60!black] {4/pi*(sin(deg(x)) +sin(deg(3*x))/3 +sin(deg(5*x))/5)}; 
+     \addlegendentry{5 harmonics} 
+     \end{axis} \end{tikzpicture}
+     \end{frame}
+    
+    %%%%%%%%%%%%%%%%%%%% 
+    \begin{frame}{Fourier Series Approximation of a Square Wave} 
+        \begin{tikzpicture} 
+        \begin{axis}[ width=\textwidth, height=7cm, xmin=-pi, xmax=pi, ymin=-1.3, ymax=1.3, samples=500, domain=-pi:pi, grid=major, xlabel={$t$}, ylabel={$x(t)$}, ] % axes only 
+        \only<1>{ \addplot[blue,ultra thick] {4/pi*(sin(deg(x)))}; }% Fundamental Only
+        \only<2>{ \addplot[red,ultra thick] { 4/pi*(sin(deg(3*x)))}; } % + 3rd harmonic only
+        \only<3>{ \addplot[red,ultra thick] { 4/pi*(sin(deg(3*x))/3)}; } % + 3rd harmonic scaled
+        \only<4>{ \addplot[magenta,ultra thick] {4/pi*(sin(deg(x)) +sin(deg(3*x))/3)}; } % Fundamental + 3rd harmonic 
+        \only<5>{ \addplot[red,ultra thick] { 4/pi*(sin(deg(5*x)))}; } % + 5th harmonic only
+        \only<6>{ \addplot[red,ultra thick] { 4/pi*(sin(deg(5*x))/5)}; } % + 5th harmonic scaled
+        \only<7>{ \addplot[magenta,ultra thick] {4/pi*(sin(deg(x)) +sin(deg(3*x))/3 +sin(deg(5*x))/5)}; } % + 5th harmonic 
+        \only<8>{ \addplot[magenta,ultra thick] {4/pi*(sin(deg(x)) +sin(deg(3*x))/3 +sin(deg(5*x))/5 +sin(deg(7*x))/7)}; } %  7th harmonic 
+        \only<9>{ \addplot[magenta,ultra thick] {4/pi*(sin(deg(x)) +sin(deg(3*x))/3 +sin(deg(5*x))/5 +sin(deg(7*x))/7 +sin(deg(9*x))/9 +sin(deg(11*x))/11 +sin(deg(13*x))/13 +sin(deg(15*x))/15 +sin(deg(17*x))/17 +sin(deg(19*x))/19 +sin(deg(21*x))/21 +sin(deg(23*x))/23 +sin(deg(25*x))/25)}; % +3,5,7,9,11,13,15,17,19,21,23,25: Ideal square wave 
+        }
+        \only<10>{\addplot[magenta, dashed, ultra thick ] coordinates { (-pi,-1) (-0.0001,-1) (0,1) (pi,1) }; }  % Ideal Square Wave
+        \end{axis} 
+        \end{tikzpicture} 
+        \vspace{1em}
+        \centering
+        \only<1>{ Fundamental Only }
+        \only<2>{ 3rd Harmonic Only }
+        \only<3>{ 3rd Harmonic (scaled) }
+        \only<4>{ Fundamental + 3rd Harmonic (scaled)}
+        \only<5>{ 5th Harmonic Only}
+        \only<6>{ 5th Harmonic (scaled)}
+        \only<7>{ Fundamental + 3rd (scaled) +5th (scaled)}
+        \only<8>{ + $H_7$}
+        \only<9>{ Fundamental + $H_3$ + $H_5$ + $H_7$ + $H_9$ + $H_{11}$ + $H_{13}$ + $H_{15}$ + $H_{17}$ + $H_{19}$ + $H_{21}$ + $H_{23}$ + $H_{25}$ Harmonics }
+        \only<10>{ Ideal Square Wave }
+     \end{frame}
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    \section{Fourier Series vs Fourier Transform}
+    %%%%%%%%%%%%%%%%%%%% 
+    \begin{frame}{Fourier Series vs Fourier Transform}
+        \begin{block}{Series vs Transform}
+            \begin{itemize}
+                \item A Fourier Series represents a periodic signal as the sum of a discrete signals (harmonics)
+                \item A Fourier Transform represents a signal in terms of its continuous frequency spectrum
+            \end{itemize}
+        \end{block} 
+     \end{frame}
+
+    %%%%%%%%%%%%%%%%%%%% 
+     \begin{frame}{Fourier Series vs Fourier Transform}
+         \begin{block}{Periodic vs Non-Periodic Signals}
+         \begin{itemize}
+             \item Sine wave
+             \item Square wave
+             \item Pulse
+         \end{itemize}
+         \end{block}
+     \end{frame}
+
+    %%%%%%%%%%%%%%%%%%%% 
+    \begin{frame}{Autocorrelation}
+        \begin{block}{Autocorrelation. What is it? Why do I care?}
+        \begin{itemize}
+            \item Is there a periodic signal buried in the noise?
+            \begin{itemize}
+                \item Imagine a sensor trying to identify a vibration developing in a motor. 
+            \end{itemize}
+        \end{itemize}
+        \end{block}
+    \end{frame} 
+
+    %%%%%%%%%%%%%%%%%%%% 
+    \begin{frame}{Autocorrelation}
+        \begin{block}{Wiener-Kninchin Theorem}
+        \begin{itemize}
+            \item Imagine you have an accelerometer attached to a Wind Turbine
+            \item How could you establish if there is a periodic vibration buried in the noise?
+            \item How could we establish whether there is a repeating pattern in this signal?
+        \end{itemize}
+        \end{block}
+    \end{frame}
+
+    %%%%%%%%%%%%%%%%%%%% 
+    \begin{frame}{Approach A}
+        \begin{block}{Autocorrelation}
+            \begin{itemize}
+                \item Use Fourier analysis to see whether there is a concentration of power at particular frequencies
+            \end{itemize}
+        \end{block}
+    \end{frame}
+
+    %%%%%%%%%%%%%%%%%%%% 
+    \begin{frame}{Approach B}
+        \begin{block}{Autocorrelation}
+            \begin{itemize}
+               \item Compare the signal with itself at different points in time.
+               \item This is \textbf{autocorrelation}
+            \end{itemize}
+        \end{block}
+    \end{frame}
+
+    %%%%%%%%%%%%%%%%%%%% 
+    \begin{frame}{Autocorrelation}
+        \begin{block}{Correlation with itself}
+            \begin{itemize}
+                \item Imagine taking a recording of the signal
+                \item Now slide the second recording along the first
+                \begin{itemize}
+                    \item If there is a periodic (repeating) signal, the two recordings will perfectly align at particular points - they will correlate strongly
+                    \item Move the second recording slightly, and the correlation should decrease
+                    \item Move it by one complete period of a repeating signal, and the correlation should increase again
+                \end{itemize}
+                \item How similar is the signal to a delayed version of itself?
+            \end{itemize}
+        \end{block}
+    \end{frame}
+    
+    %%%%%%%%%%%%%%%%%%%% 
+    \begin{frame}{Practical Application}
+        \begin{block}{}
+            \begin{itemize}
+                \item Take the example of an accelerometer placed on the shaft of a wind turbine. 
+                \item You are looking for a repeating noise signal, that would might indicate a growing issue
+            \end{itemize}
+        \end{block}
+        
+        \begin{figure}
+            \centering
+            \includegraphics[width=0.9\linewidth]{AutocorrelationFunction.png}
+            \caption{Autocorrelation Function}
+            \label{fig:AFFig}
+        \end{figure}
+    \end{frame}
+
+    %%%%%%%%%%%%%%%%%%%% 
+    \begin{frame}{Autocorrelation}
+    \begin{block}{}
+        \begin{itemize}
+        \item The magic is that Gaussian is random by definition.
+        \item There is no correlation, and it will cancel itself out
+        \end{itemize}
+        \end{block}
+        \begin{figure}
+            \centering
+            \includegraphics[width=\linewidth]{AC2.png}
+            \caption{Gaussian Autocorrelation}
+            \label{fig:GAFig}
+        \end{figure}
+    \end{frame}
+        
+    %%%%%%%%%%%%%%%%%%%% 
+    \begin{frame}{Random White Noise: Autocorrelation}
+        \begin{figure}
+            \centering
+            \includegraphics[width=\linewidth]{RandomWhiteNoiseAutocorrelation.png}
+            \caption{Random White Noise - Autocorrelation Function}
+            \label{fig:RWNFig}
+        \end{figure}
+        \insertframenumber
+    \end{frame}
+    \insertframenumber
+
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    % This is just a dummy end frame to indicate the end of the presentation
+    % some pdf viewers may show this as the last slide, others may not
+    \begin{frame}[plain] 
+        \centering THE END 
+    \end{frame}

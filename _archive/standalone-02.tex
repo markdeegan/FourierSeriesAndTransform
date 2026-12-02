@@ -1,0 +1,18 @@
+\documentclass{TUDublin-SEEEBeamer}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+    
+\begin{frame}{Fourier Series Approximation of a Square Wave} 
+\begin{tikzpicture} 
+\begin{axis}[ width=\textwidth, height=6cm, xmin=-pi, xmax=pi, ymin=-1.4, ymax=1.4, samples=400, domain=-pi:pi, grid=major, ] 
+\only<1>{ \addplot[blue,thick] {4/pi*sin(deg(x))}; } 
+\only<2>{ \addplot[blue,thick] {4/pi*(sin(deg(x)) +sin(deg(3*x))/3)}; } 
+\only<3>{ \addplot[blue,thick] {4/pi*(sin(deg(x)) +sin(deg(3*x))/3 +sin(deg(5*x))/5)}; } 
+\only<4>{ \addplot[blue,thick] {4/pi*(sin(deg(x)) +sin(deg(3*x))/3 +sin(deg(5*x))/5 +sin(deg(7*x))/7)}; } 
+\only<5>{ \addplot[blue,thick] {4/pi*(sin(deg(x)) +sin(deg(3*x))/3 +sin(deg(5*x))/5 +sin(deg(7*x))/7 +sin(deg(9*x))/9 +sin(deg(11*x))/11 +sin(deg(13*x))/13)}; } 
+\end{axis} 
+\end{tikzpicture} 
+\end{frame}
+\end{document}

@@ -1,0 +1,63 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% LaTeX file for lecture on 
+% Power Spectral Desnity
+% Mark Deegan, John Murphy
+% Tue Dec 01 09:41:59 GMTST 2026
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% use our TUDublinSEEE Beamer class
+\documentclass{TUDublin-SEEEBeamer}
+% use some graphics routines
+\usepackage{tikz}
+% make some niceplots
+\usepackage{pgfplots}
+% compatibility?
+\pgfplotsset{compat=1.18}
+% the following is required for parsing argumets in the macro \harmonicterm
+
+% Document details for the title page
+\title{Fourier Series for Teaching}
+\subtitle{Presenting Fourier Series through different lenses}
+\author{MARK DEEGAN, John Murphy}
+\institute[TUDublin]{Technological University Dublin}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\newDocumentCommand{\harmonicterm}{m 0[1]}{ (1/#2)*sin(deg(2*pi*#1*x)) }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\harm}[2]{(1/(#1*2)*sin(deg(2*pi*#2*x))}
+%\newcommand{\harmonicterm}[2][1]{ (sin(pi) }
+%\newcommand{\harmonicterm}[2][1]{(#1)*sin(deg(2*pi*#2*x))}
+%\newcommand{\harmonicterm}[2]{0.2}
+
+
+% begin the main document 
+\begin{document}
+
+    % each frame represents a new 'slide'
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    \begin{frame}
+        \titlepage
+    \end{frame}
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    \begin{frame}{}
+        \tableofcontents
+    \end{frame}
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    %%%%%%%%%%%%%%%%%%%% 
+    %\input{frames/frame_backgroundNoise} 
+    %%%%%%%%%%%%%%%%%%%% 
+    %\input{frames/frame_how-is-noise-expressed}
+    %%%%%%%%%%%%%%%%%%%% 
+    %\input{frames/frame_material-for-other-frames}
+    %%%%%%%%%%%%%%%%%%%% 
+    %\input{frames/frame_formula}
+    %%%%%%%%%%%%%%%%%%%% 
+    \input{frames/sinewave_1}
+    %%%%%%%%%%%%%%%%%%%% 
+    %\input{frames/frame_remainingMaterial}
+    %%%%%%%%%%%%%%%%%%%% 
+    % \input{frames/frame_formula}
+    %%%%%%%%%%%%%%%%%%%% 
+    \begin{frame}
+    Intentionally Left Blank
+    \end{frame}
+\end{document}
